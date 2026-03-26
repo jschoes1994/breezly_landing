@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Breezly — AC, Simplified</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --sky: #D6EEFF;
+    --sky-mid: #B3DAFF;
+    --ice: #EBF6FF;
+    --navy: #0B2440;
+    --navy-mid: #1A3A5C;
+    --blue: #1A6FD4;
+    --blue-light: #4A9AE8;
+    --slate: #5A7A96;
+    --text: #0B2440;
+    --muted: #5A7A96;
+    --white: #FFFFFF;
+    --border: rgba(11,36,64,0.1);
+    --serif: 'Instrument Serif', Georgia, serif;
+    --sans: 'DM Sans', sans-serif;
+    --radius: 16px;
+    --radius-sm: 10px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    color: var(--text);
+    background: var(--white);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 48px;
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .logo {
+    font-family: var(--serif);
+    font-size: 26px;
+    color: var(--navy);
+    letter-spacing: -0.3px;
+  }
+  .logo span { color: var(--blue); font-style: italic; }
+  .nav-cta {
+    background: var(--navy);
+    color: var(--white);
+    border: none;
+    padding: 11px 24px;
+    border-radius: 100px;
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    text-decoration: none;
+  }
+  .nav-cta:hover { background: var(--blue); transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 120px 48px 80px;
+    background: linear-gradient(180deg, #EBF6FF 0%, #FFFFFF 70%);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: 50%;
+    transform: translateX(-50%);
+    width: 900px; height: 500px;
+    background: radial-gradient(ellipse, rgba(74,154,232,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    display: inline-block;
+    background: var(--sky);
+    color: var(--blue);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.2s ease forwards;
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(52px, 7vw, 84px);
+    line-height: 1.07;
+    letter-spacing: -1.5px;
+    color: var(--navy);
+    max-width: 780px;
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.35s ease forwards;
+  }
+  .hero h1 em { font-style: italic; color: var(--blue); }
+  .hero-sub {
+    font-size: 20px;
+    color: var(--muted);
+    max-width: 520px;
+    font-weight: 300;
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.5s ease forwards;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.65s ease forwards;
+  }
+  .btn-primary {
+    background: var(--navy);
+    color: var(--white);
+    border: none;
+    padding: 17px 36px;
+    border-radius: 100px;
+    font-family: var(--sans);
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--blue); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(26,111,212,0.25); }
+  .btn-ghost {
+    color: var(--muted);
+    font-size: 15px;
+    font-weight: 400;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.2s;
+  }
+  .btn-ghost:hover { color: var(--navy); }
+
+  /* ── TRUST BAR ── */
+  .trust-bar {
+    background: var(--navy);
+    padding: 28px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 64px;
+    flex-wrap: wrap;
+  }
+  .trust-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    color: var(--white);
+  }
+  .trust-item strong {
+    font-family: var(--serif);
+    font-size: 32px;
+    line-height: 1;
+    color: var(--sky-mid);
+  }
+  .trust-item span {
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+    font-weight: 300;
+  }
+  .trust-divider {
+    width: 1px;
+    height: 40px;
+    background: rgba(255,255,255,0.15);
+  }
+
+  /* ── PROBLEM / SOLUTION ── */
+  .problem {
+    padding: 100px 48px;
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .section-label {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 20px;
+  }
+  .problem h2 {
+    font-family: var(--serif);
+    font-size: clamp(36px, 4.5vw, 54px);
+    line-height: 1.15;
+    letter-spacing: -0.8px;
+    color: var(--navy);
+    margin-bottom: 24px;
+  }
+  .problem h2 em { font-style: italic; color: var(--slate); }
+  .problem p {
+    font-size: 19px;
+    color: var(--muted);
+    max-width: 620px;
+    margin: 0 auto;
+    font-weight: 300;
+    line-height: 1.75;
+  }
+
+  /* ── FEATURES ── */
+  .features {
+    padding: 80px 48px 100px;
+    background: var(--ice);
+  }
+  .features-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .features-header {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+  .features-header h2 {
+    font-family: var(--serif);
+    font-size: clamp(32px, 4vw, 48px);
+    letter-spacing: -0.6px;
+    color: var(--navy);
+  }
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .feature-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 36px 32px;
+    border: 1px solid var(--border);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .feature-card:hover { transform: translateY(-4px); box-shadow: 0 12px 36px rgba(11,36,64,0.08); }
+  .feature-icon {
+    width: 44px; height: 44px;
+    background: var(--sky);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    margin-bottom: 20px;
+  }
+  .feature-card h3 {
+    font-family: var(--serif);
+    font-size: 20px;
+    color: var(--navy);
+    margin-bottom: 10px;
+    letter-spacing: -0.2px;
+  }
+  .feature-card p {
+    font-size: 15px;
+    color: var(--muted);
+    font-weight: 300;
+    line-height: 1.65;
+  }
+
+  /* ── PRICING ── */
+  .pricing {
+    padding: 100px 48px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  .pricing-header {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+  .pricing-header h2 {
+    font-family: var(--serif);
+    font-size: clamp(34px, 4vw, 52px);
+    letter-spacing: -0.7px;
+    color: var(--navy);
+    margin-bottom: 16px;
+  }
+  .pricing-header p {
+    font-size: 18px;
+    color: var(--muted);
+    font-weight: 300;
+  }
+  .pricing-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    align-items: start;
+  }
+  .pricing-card {
+    border-radius: var(--radius);
+    padding: 48px 40px;
+    border: 1.5px solid var(--border);
+    position: relative;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .pricing-card:hover { transform: translateY(-4px); }
+  .pricing-card.plus { background: var(--white); }
+  .pricing-card.premium {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: var(--white);
+  }
+  .pricing-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 100px;
+    margin-bottom: 24px;
+  }
+  .plus .pricing-badge { background: var(--sky); color: var(--blue); }
+  .premium .pricing-badge { background: rgba(255,255,255,0.15); color: rgba(255,255,255,0.9); }
+  .pricing-card h3 {
+    font-family: var(--serif);
+    font-size: 34px;
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+  }
+  .plus .pricing-card h3,
+  .pricing-card.plus h3 { color: var(--navy); }
+  .premium h3 { color: var(--white); }
+  .pricing-tagline {
+    font-size: 15px;
+    margin-bottom: 32px;
+    font-weight: 300;
+  }
+  .plus .pricing-tagline { color: var(--muted); }
+  .premium .pricing-tagline { color: rgba(255,255,255,0.6); }
+  .pricing-list {
+    list-style: none;
+    margin-bottom: 40px;
+  }
+  .pricing-list li {
+    padding: 10px 0;
+    font-size: 15px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    border-bottom: 1px solid;
+  }
+  .plus .pricing-list li { border-color: rgba(11,36,64,0.07); color: var(--text); }
+  .premium .pricing-list li { border-color: rgba(255,255,255,0.1); color: rgba(255,255,255,0.85); }
+  .pricing-list li:last-child { border-bottom: none; }
+  .check {
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+    font-size: 10px;
+  }
+  .plus .check { background: var(--sky); color: var(--blue); }
+  .premium .check { background: rgba(255,255,255,0.2); color: rgba(255,255,255,0.9); }
+  .btn-plan-plus {
+    width: 100%;
+    padding: 16px;
+    border-radius: 100px;
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1.5px solid var(--navy);
+    background: transparent;
+    color: var(--navy);
+    transition: all 0.2s;
+  }
+  .btn-plan-plus:hover { background: var(--navy); color: var(--white); }
+  .btn-plan-premium {
+    width: 100%;
+    padding: 16px;
+    border-radius: 100px;
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    background: var(--white);
+    color: var(--navy);
+    transition: all 0.2s, box-shadow 0.2s;
+  }
+  .btn-plan-premium:hover { background: var(--sky); box-shadow: 0 6px 20px rgba(255,255,255,0.2); }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials {
+    padding: 100px 48px;
+    background: var(--ice);
+  }
+  .testimonials-inner { max-width: 1100px; margin: 0 auto; }
+  .testimonials-header {
+    text-align: center;
+    margin-bottom: 56px;
+  }
+  .testimonials-header h2 {
+    font-family: var(--serif);
+    font-size: clamp(30px, 3.5vw, 44px);
+    letter-spacing: -0.5px;
+    color: var(--navy);
+  }
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .testi-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 32px;
+    border: 1px solid var(--border);
+  }
+  .testi-stars { color: #F5A623; font-size: 14px; margin-bottom: 16px; letter-spacing: 2px; }
+  .testi-quote {
+    font-family: var(--serif);
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--navy);
+    margin-bottom: 24px;
+    font-style: italic;
+  }
+  .testi-author { display: flex; align-items: center; gap: 12px; }
+  .testi-avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: var(--sky);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--blue);
+    font-family: var(--serif);
+    flex-shrink: 0;
+  }
+  .testi-name { font-size: 14px; font-weight: 500; color: var(--navy); }
+  .testi-detail { font-size: 13px; color: var(--muted); }
+
+  /* ── FAQ ── */
+  .faq {
+    padding: 100px 48px;
+    max-width: 780px;
+    margin: 0 auto;
+  }
+  .faq-header {
+    text-align: center;
+    margin-bottom: 56px;
+  }
+  .faq-header h2 {
+    font-family: var(--serif);
+    font-size: clamp(30px, 3.5vw, 44px);
+    letter-spacing: -0.5px;
+    color: var(--navy);
+  }
+  .faq-item {
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .faq-q {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 0;
+    background: none;
+    border: none;
+    font-family: var(--sans);
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--navy);
+    cursor: pointer;
+    text-align: left;
+    gap: 16px;
+  }
+  .faq-q .chevron {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--sky);
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.25s, background 0.2s;
+    font-size: 14px;
+    color: var(--blue);
+  }
+  .faq-item.open .chevron { transform: rotate(180deg); background: var(--navy); color: white; }
+  .faq-a {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+  }
+  .faq-a-inner {
+    padding: 0 0 22px;
+    font-size: 16px;
+    color: var(--muted);
+    font-weight: 300;
+    line-height: 1.75;
+  }
+
+  /* ── FINAL CTA ── */
+  .final-cta {
+    padding: 120px 48px;
+    background: var(--navy);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .final-cta::before {
+    content: '';
+    position: absolute;
+    top: -80px; left: 50%; transform: translateX(-50%);
+    width: 700px; height: 400px;
+    background: radial-gradient(ellipse, rgba(74,154,232,0.2) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .final-cta h2 {
+    font-family: var(--serif);
+    font-size: clamp(38px, 5vw, 64px);
+    letter-spacing: -1px;
+    color: var(--white);
+    max-width: 700px;
+    margin: 0 auto 24px;
+    line-height: 1.1;
+  }
+  .final-cta h2 em { font-style: italic; color: var(--sky-mid); }
+  .final-cta p {
+    font-size: 18px;
+    color: rgba(255,255,255,0.55);
+    margin-bottom: 48px;
+    font-weight: 300;
+  }
+  .final-actions { display: flex; gap: 16px; align-items: center; justify-content: center; flex-wrap: wrap; }
+  .btn-cta-primary {
+    background: var(--white);
+    color: var(--navy);
+    border: none;
+    padding: 18px 40px;
+    border-radius: 100px;
+    font-family: var(--sans);
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    text-decoration: none;
+  }
+  .btn-cta-primary:hover { background: var(--sky); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,0,0,0.25); }
+  .btn-cta-ghost {
+    color: rgba(255,255,255,0.5);
+    font-size: 14px;
+    text-decoration: none;
+  }
+  .btn-cta-ghost:hover { color: var(--white); }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 28px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid var(--border);
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  footer .logo { font-size: 20px; }
+  footer p { font-size: 13px; color: var(--muted); }
+  footer a { font-size: 13px; color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--navy); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── LOGO BREEZE ── */
+  .logo-animated {
+    font-family: var(--serif);
+    font-size: 38px;
+    color: var(--navy);
+    letter-spacing: -0.5px;
+    display: inline-flex;
+    align-items: baseline;
+    line-height: 1;
+  }
+  .logo-animated .bl {
+    display: inline-block;
+    transform-origin: 50% 100%;
+    animation: breeze 3.4s ease-in-out infinite;
+  }
+  .logo-animated .bl-accent {
+    color: var(--blue);
+    font-style: italic;
+  }
+  @keyframes breeze {
+    0%   { transform: rotate(0deg) translateY(0px); }
+    18%  { transform: rotate(-1.5deg) translateY(-1.5px); }
+    42%  { transform: rotate(1.6deg) translateY(0.8px); }
+    62%  { transform: rotate(-1deg) translateY(-0.6px); }
+    80%  { transform: rotate(0.5deg) translateY(0.2px); }
+    100% { transform: rotate(0deg) translateY(0px); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .hero { padding: 100px 24px 60px; }
+    .trust-bar { padding: 24px; gap: 32px; }
+    .trust-divider { display: none; }
+    .problem, .features, .pricing, .testimonials, .faq, .final-cta { padding: 60px 24px; }
+    .features-grid, .pricing-cards, .testi-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo logo-animated" id="nav-logo"></div>
+  <a href="#pricing" class="nav-cta">Get started →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">✦ No markups. No confusion. Just cool air.</div>
+  <h1 id="hero-tagline" style="transition:opacity 0.5s ease,transform 0.5s ease;">Stay cool.<br><em>No sweat.</em></h1>
+  <p class="hero-sub">AC units and install without the headache — starting at $800.</p>
+  <div class="hero-actions">
+    <a href="#pricing" class="btn-primary">Get started →</a>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<section class="trust-bar">
+  <div class="trust-item">
+    <strong>2,400+</strong>
+    <span>Homes cooled</span>
+  </div>
+  <div class="trust-divider"></div>
+  <div class="trust-item">
+    <strong>4.9★</strong>
+    <span>Average rating</span>
+  </div>
+  <div class="trust-divider"></div>
+  <div class="trust-item">
+    <strong>$0</strong>
+    <span>Hidden markups</span>
+  </div>
+  <div class="trust-divider"></div>
+  <div class="trust-item">
+    <strong>1 day</strong>
+    <span>Typical install</span>
+  </div>
+</section>
+
+<!-- PROBLEM / SOLUTION -->
+<section class="problem" id="how">
+  <div class="section-label">The old way vs. the Breezly way</div>
+  <h2>Buying AC used to mean<br><em>endless research and guesswork.</em></h2>
+  <p>BTUs, SEER ratings, brand wars, contractor markups — nobody should have to become an HVAC expert just to stay cool. Breezly collapses everything into two simple options. You pick the tier, we pick the perfect unit, and our team installs it. That's the whole story.</p>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+  <div class="features-inner">
+    <div class="features-header">
+      <div class="section-label">Why Breezly works</div>
+      <h2>Everything included. Nothing hidden.</h2>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🎯</div>
+        <h3>Two options only</h3>
+        <p>We've done the research. Plus covers most homes perfectly. Premium is for those who want the best. No spreadsheets required.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔧</div>
+        <h3>Install included</h3>
+        <p>Your quote is your final number. Labor, materials, cleanup — all in. No contractor to find separately, no surprise fees on the day.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💰</div>
+        <h3>Zero markups</h3>
+        <p>We pass equipment costs to you at cost. Our margin comes from volume and service — not from inflating the unit price by 40%.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3>Fast scheduling</h3>
+        <p>Most installs happen within 5 business days of booking. We work around your schedule, not the other way around.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🛡️</div>
+        <h3>Full warranty coverage</h3>
+        <p>Every Breezly install comes backed by our labor warranty plus the manufacturer's parts warranty. You're covered either way.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📞</div>
+        <h3>Real human support</h3>
+        <p>Questions before, during, or after? A real Breezly person answers — no chatbot runaround, no waiting on hold for an hour.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="pricing-header">
+    <div class="section-label">The only decision you need to make</div>
+    <h2>Two plans. Flat price. You're done.</h2>
+    <p>Both include the unit, full installation, and our zero-markup guarantee.</p>
+  </div>
+  <div class="pricing-cards">
+    <div class="pricing-card plus">
+      <span class="pricing-badge">Plus</span>
+      <h3>Breezly Plus</h3>
+      <p class="pricing-tagline">The smart choice for most homes</p>
+      <ul class="pricing-list">
+        <li><span class="check">✓</span> High-efficiency unit, perfectly sized for your space</li>
+        <li><span class="check">✓</span> Professional installation — all labor included</li>
+        <li><span class="check">✓</span> No markups on equipment</li>
+        <li><span class="check">✓</span> 1-year Breezly labor warranty</li>
+        <li><span class="check">✓</span> Manufacturer parts warranty</li>
+        <li><span class="check">✓</span> Scheduling within 5 business days</li>
+      </ul>
+      <button class="btn-plan-plus" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get a Plus quote →</button>
+    </div>
+    <div class="pricing-card premium">
+      <span class="pricing-badge">Premium</span>
+      <h3>Breezly Premium</h3>
+      <p class="pricing-tagline">For those who want the absolute best</p>
+      <ul class="pricing-list">
+        <li><span class="check">✓</span> Top-tier unit with advanced inverter technology</li>
+        <li><span class="check">✓</span> Priority installation — next-day availability</li>
+        <li><span class="check">✓</span> No markups on equipment</li>
+        <li><span class="check">✓</span> 3-year Breezly labor warranty</li>
+        <li><span class="check">✓</span> Manufacturer parts warranty (extended)</li>
+        <li><span class="check">✓</span> Annual maintenance check included — year one</li>
+      </ul>
+      <button class="btn-plan-premium" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get a Premium quote →</button>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="testimonials-inner">
+    <div class="testimonials-header">
+      <div class="section-label">Real customers. Real cool air.</div>
+      <h2>They stopped sweating the details.</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"I spent three weekends researching AC units. Then a friend told me about Breezly. Booked in 5 minutes, installed Tuesday. Why didn't I do this first?"</p>
+        <div class="testi-author">
+          <div class="testi-avatar">M</div>
+          <div>
+            <div class="testi-name">Marcus T.</div>
+            <div class="testi-detail">Homeowner, Hoboken NJ — Plus plan</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"Every other quote I got had surprise fees on installation day. Breezly gave me one number and that was the number. Refreshing doesn't even cover it."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">S</div>
+          <div>
+            <div class="testi-name">Sandra K.</div>
+            <div class="testi-detail">Condo owner, Brooklyn NY — Premium plan</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"Picked Premium because I wanted the best. The unit is whisper quiet and my energy bill dropped. The install crew was in and out in four hours."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">D</div>
+          <div>
+            <div class="testi-name">Daniel R.</div>
+            <div class="testi-detail">Single-family home, Westchester NY — Premium plan</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="faq-header">
+    <div class="section-label">Common questions</div>
+    <h2>If you're wondering, here's the answer.</h2>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-q" onclick="toggleFaq(this)">
+      How do you pick the right unit for my home?
+      <span class="chevron">↓</span>
+    </button>
+    <div class="faq-a">
+      <div class="faq-a-inner">When you request a quote, we ask a few questions about your square footage, ceiling height, and sun exposure. Our team uses that to spec the exact right unit — properly sized, no overselling. A unit that's too big cycles on and off constantly; one that's too small never catches up. We get it right.</div>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-q" onclick="toggleFaq(this)">
+      What's actually different between Plus and Premium?
+      <span class="chevron">↓</span>
+    </button>
+    <div class="faq-a">
+      <div class="faq-a-inner">Plus uses a high-efficiency unit from a top-tier brand — it's genuinely excellent and right for most homes. Premium upgrades to inverter-drive technology, which runs quieter, holds temperature more precisely, and uses less electricity over time. It also comes with priority scheduling and a longer labor warranty. If you're a "I want the best and I'm done thinking about it" person, Premium is for you.</div>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-q" onclick="toggleFaq(this)">
+      What does "no markups" actually mean?
+      <span class="chevron">↓</span>
+    </button>
+    <div class="faq-a">
+      <div class="faq-a-inner">Most HVAC companies buy a unit for $800 and charge you $1,600. That markup is their profit center. We don't do that. You pay what we pay for the equipment — our business is built on service and volume, not equipment inflation. You'll see this reflected in your quote breakdown.</div>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-q" onclick="toggleFaq(this)">
+      How long does installation take?
+      <span class="chevron">↓</span>
+    </button>
+    <div class="faq-a">
+      <div class="faq-a-inner">A standard installation takes between 3–6 hours depending on your setup. Our crew arrives with everything they need — you don't need to source anything or be available all day. Most customers book a morning slot and are cool by the afternoon.</div>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-q" onclick="toggleFaq(this)">
+      What if something goes wrong after installation?
+      <span class="chevron">↓</span>
+    </button>
+    <div class="faq-a">
+      <div class="faq-a-inner">You're covered. Plus comes with a 1-year labor warranty; Premium comes with 3 years. Both include the full manufacturer parts warranty. If anything is off — noise, performance, anything — call us and we'll fix it. No runaround.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta" id="contact">
+  <h2 id="cta-tagline" style="min-height:1.2em;transition:opacity 0.5s ease,transform 0.5s ease;">Stay cool.<br><em>No sweat.</em></h2>
+  <p>Pick your plan and get a same-day quote. No commitment, no pushy sales calls.</p>
+  <div class="final-actions">
+    <a href="#pricing" class="btn-cta-primary">Get my free quote →</a>
+    <a href="tel:+1800000000" class="btn-cta-ghost">Or call us: 1-800-BREEZLY</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo logo-animated" id="footer-logo" style="font-size:20px;"></div>
+  <p>© 2025 Breezly Inc. All rights reserved.</p>
+  <div style="display:flex;gap:24px;">
+    <a href="#">Privacy</a>
+    <a href="#">Terms</a>
+    <a href="#">Contact</a>
+  </div>
+</footer>
+
+<script>
+(function() {
+  const letters = ['B','r','e','e','z','l','y'];
+  const accents = [4,5,6]; // zly are blue italic
+  const stagger = 0.07; // seconds between each letter's delay offset
+
+  function buildLogo(el, baseDelay) {
+    letters.forEach((ch, i) => {
+      const span = document.createElement('span');
+      span.className = 'bl' + (accents.includes(i) ? ' bl-accent' : '');
+      span.textContent = ch;
+      span.style.animationDelay = (baseDelay + i * stagger) + 's';
+      el.appendChild(span);
+    });
+  }
+
+  const nav = document.getElementById('nav-logo');
+  const footer = document.getElementById('footer-logo');
+  if (nav) buildLogo(nav, 0);
+  if (footer) buildLogo(footer, 0.15);
+
+  // Tagline cycling — drives both hero h1 and final CTA h2
+  const taglines = [
+    { plain: 'Stay cool.', em: 'No sweat.' },
+    { plain: 'We\'ve got the', em: 'cool covered.' },
+    { plain: 'Chill out —', em: 'we handle the rest.' },
+    { plain: 'Cool vibes,', em: 'zero headaches.' },
+  ];
+  let idx = 0;
+
+  function cycleEl(el, offset) {
+    setTimeout(() => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(-10px)';
+      setTimeout(() => {
+        const t = taglines[idx];
+        el.innerHTML = t.plain + '<br><em>' + t.em + '</em>';
+        el.style.transform = 'translateY(10px)';
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          el.style.opacity = '1';
+          el.style.transform = 'translateY(0)';
+        }));
+      }, 520);
+    }, offset);
+  }
+
+  const heroEl = document.getElementById('hero-tagline');
+  const ctaEl  = document.getElementById('cta-tagline');
+
+  setInterval(() => {
+    idx = (idx + 1) % taglines.length;
+    if (heroEl) cycleEl(heroEl, 0);
+    if (ctaEl)  cycleEl(ctaEl, 80);
+  }, 3200);
+})();
+
+function toggleFaq(btn) {
+  const item = btn.parentElement;
+  const answer = item.querySelector('.faq-a');
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => {
+    i.classList.remove('open');
+    i.querySelector('.faq-a').style.maxHeight = '0';
+  });
+  if (!isOpen) {
+    item.classList.add('open');
+    answer.style.maxHeight = answer.querySelector('.faq-a-inner').offsetHeight + 'px';
+  }
+}
+</script>
+
+</body>
+</html>
